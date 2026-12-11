@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use proc_macro2::Ident;
 use syn::{
-    Error, Expr, FnArg, ItemFn, PatIdent, ReturnType, Signature, Token, Type,
+    Error, Expr, FnArg, ItemFn, Pat, PatIdent, ReturnType, Signature, Token, Type,
     parse::{Parse, ParseStream},
     parse_quote,
     punctuated::Punctuated,
@@ -103,16 +103,13 @@ impl Mutator {
             .map(|(i, input)| match input {
                 FnArg::Receiver(_) => parse_quote!(self),
                 FnArg::Typed(mut input) => {
-                    input.pat = Box::new(
-                        PatIdent {
-                            attrs: Vec::new(),
-                            by_ref: None,
-                            mutability: None,
-                            ident: pat_to_ident(i, &input.pat),
-                            subpat: None,
-                        }
-                        .into(),
-                    );
+                    input.pat = Box::new(Pat::Ident(PatIdent {
+                        attrs: Vec::new(),
+                        by_ref: None,
+                        mutability: None,
+                        ident: pat_to_ident(i, &input.pat),
+                        subpat: None,
+                    }));
                     FnArg::Typed(input)
                 }
             })

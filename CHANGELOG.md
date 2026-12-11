@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 - `clippy::empty_enums` warnings.
 
+### Changed
+- Upgraded `syn` version to 3.
+
 ## 0.23.2 - 2025-11-19
 ### Fixed
 - Clippy warnings for using `&Option<&T>` instead of `Option<&T>`.

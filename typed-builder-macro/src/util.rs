@@ -35,21 +35,26 @@ pub fn ident_to_type(ident: syn::Ident) -> syn::Type {
         ident,
         arguments: Default::default(),
     });
-    syn::Type::Path(syn::TypePath { qself: None, path })
+    syn::Type::Path(syn::TypePath {
+        qself: None,
+        path,
+        attrs: Default::default(),
+    })
 }
 
 pub fn empty_type() -> syn::Type {
-    syn::TypeTuple {
+    syn::Type::Tuple(syn::TypeTuple {
         paren_token: Default::default(),
         elems: Default::default(),
-    }
-    .into()
+        attrs: Default::default(),
+    })
 }
 
 pub fn type_tuple(elems: impl Iterator<Item = syn::Type>) -> syn::TypeTuple {
     let mut result = syn::TypeTuple {
         paren_token: Default::default(),
         elems: elems.collect(),
+        attrs: Default::default(),
     };
     if !result.elems.empty_or_trailing() {
         result.elems.push_punct(Default::default());
@@ -61,6 +66,7 @@ pub fn empty_type_tuple() -> syn::TypeTuple {
     syn::TypeTuple {
         paren_token: Default::default(),
         elems: Default::default(),
+        attrs: Default::default(),
     }
 }
 
