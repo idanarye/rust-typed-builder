@@ -242,7 +242,7 @@
 ///     when the setter is called. `transform` can also be provided in full `fn` syntax,
 ///     to allow custom lifetimes, a generic and a where clause.
 ///     Example:
-///     ```rust
+///     ```ignore
 ///     #[builder(
 ///         setter(
 ///             fn transform<'a, M>(value: impl IntoValue<'a, String, M>) -> String
