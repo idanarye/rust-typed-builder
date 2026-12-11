@@ -1,4 +1,4 @@
-#![warn(clippy::pedantic)]
+#![warn(clippy::pedantic, clippy::empty_enums)]
 #![allow(clippy::disallowed_names, clippy::type_complexity)]
 
 use typed_builder::TypedBuilder;
@@ -52,8 +52,8 @@ fn test_mutable_borrows() {
         *foo.x *= 10;
         *foo.y *= 100;
     }
-    assert!(a == 10);
-    assert!(b == 200);
+    assert_eq!(a, 10);
+    assert_eq!(b, 200);
 }
 
 #[test]
