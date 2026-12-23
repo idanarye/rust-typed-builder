@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## 0.24.1 - 2026-12-23
+### Fixed
+- Set the MSRV.
+
 ## 0.24.0 - 2026-12-11
 ### Fixed
 - `clippy::empty_enums` warnings.

@@ -3,7 +3,7 @@ members = [".", "./typed-builder-macro"]
 
 [workspace.package]
 description = "Compile-time type-checked builder derive"
-version = "0.24.0"
+version = "0.24.1"
 authors = ["IdanArye <idanarye@gmail.com>", "Chris Morgan <me@chrismorgan.info>"]
 edition = "2024"
 license = "MIT OR Apache-2.0"
@@ -15,6 +15,7 @@ categories = ["rust-patterns"]
 
 [package]
 name = "typed-builder"
+rust-version = "1.100"
 description.workspace = true
 version.workspace = true
 authors.workspace = true
@@ -27,4 +28,4 @@ keywords.workspace = true
 categories.workspace = true
 
 [dependencies]
-typed-builder-macro = { path = "typed-builder-macro", version = "=0.24.0" }
+typed-builder-macro = { path = "typed-builder-macro", version = "=0.24.1" }
